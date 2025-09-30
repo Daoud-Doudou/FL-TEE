@@ -1,0 +1,4 @@
+ docker build -t fl-peer-scone -f Dockerfile.scone .
+docker-compose -f docker-compose-scone.yml down -v --rmi local
+docker run --rm   -v /var/run/docker.sock:/var/run/docker.sock   -e SCONE_MODE=sim   registry.scontain.com/scone-debug/uvsq/sconify-image:5.9.0-823   sconify_image     --from=fl-peer-scone     --to=fl-peer-scone-secure     --binary=/usr/local/bin/python3      --dir=/app     --base=python:3.9-slim-buster     --host-path=/etc/hosts     --host-path=/etc/resolv.conf     --allow-debug-mode     --heap=6G  --allow-tcb-vulnerabilities     --disable-attestation     --disable-session-security-attestation     --cas=scone-cas.cf     --create-namespace     --namespace=fl-peer-tee2    --name="fl-simulation-session"     --verbose
+SCONE_MODE=sim docker-compose -f docker-compose-scone.yml up

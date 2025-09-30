@@ -1,4 +1,6 @@
 flwr == 1.18.0
-torch == 2.7.0
-torchvision == 0.22.0
+torchvision == 0.16.0
 pyyaml == 6.0.2 
+numpy==1.26.4
+
+

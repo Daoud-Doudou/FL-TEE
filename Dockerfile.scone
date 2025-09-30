@@ -1,0 +1,33 @@
+#Image de base compatible avec PyTorch (glibc + pip préinstallé)
+FROM python:3.9-slim-buster
+
+RUN sed -i 's|http://deb.debian.org|http://archive.debian.org|g' /etc/apt/sources.list && \
+    sed -i 's|security.debian.org|archive.debian.org|g' /etc/apt/sources.list && \
+    apt-get -o Acquire::Check-Valid-Until=false update || true
+
+# Créer le dossier partagé avec les bons droits
+RUN mkdir -p /app/logs /app/shared
+
+# Configuration de l'environement
+WORKDIR /app
+COPY requirements.txt .
+
+# Installe torch en CPU-only
+RUN pip install --no-cache-dir https://download.pytorch.org/whl/cpu/torch-2.1.0%2Bcpu-cp39-cp39-linux_x86_64.whl
+
+# Install les dépendances listées dans requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copie des fichiers
+COPY data/ ./data
+COPY config.yaml .
+COPY *.py .
+COPY utils/ ./utils/
+COPY certificates/ca.crt ./certs/ca.crt
+COPY certificates/server.key ./certs/server.key
+COPY certificates/server.pem ./certs/server.pem
+
+RUN mkdir -p /fspf
+
+# Définir la commande par défaut
+ENTRYPOINT ["python3", "/app/main.py"]

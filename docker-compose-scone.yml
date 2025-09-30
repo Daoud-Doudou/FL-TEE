@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  client1:
+    image: fl-peer-scone-secure
+    container_name: client1
+    hostname: client1
+    environment:
+      - SCONE_MODE=sim
+    command: --peer-id client1
+    volumes:
+      - shared-data:/app/shared
+      - logs-data:/app/logs
+
+  client2:
+    image: fl-peer-scone
+    container_name: client2
+    hostname: client2
+    environment:
+      - SCONE_MODE=sim
+    command: --peer-id client2
+    volumes:
+      - shared-data:/app/shared
+      - logs-data:/app/logs
+
+  client3:
+    image: fl-peer-scone
+    container_name: client3
+    hostname: client3
+    environment:
+      - SCONE_MODE=sim
+    command: --peer-id client3
+    volumes:
+      - shared-data:/app/shared
+      - logs-data:/app/logs
+
+volumes:
+  shared-data:
+  logs-data:

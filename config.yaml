@@ -4,6 +4,6 @@ all_peers:
   - client3
 
 port: 9099
-device: auto
-num_rounds: 20
+device: cpu 
+num_rounds: 3
 min_clients: 2
